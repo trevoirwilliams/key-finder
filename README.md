@@ -4,13 +4,13 @@ An Android-first .NET MAUI prototype for traveling and gigging musicians. Open t
 
 ## Try it
 
-Use .NET 10 with the MAUI Android workload, and an Android 7.0+ phone with USB debugging or an emulator with mic input. See the [MAUI Android device guide](https://learn.microsoft.com/dotnet/maui/android/device/setup).
+Use .NET 10 with the MAUI Android workload, JDK 21, Android SDK 36, and an Android 7.0+ ARM64 phone with USB debugging. See the [MAUI Android device guide](https://learn.microsoft.com/dotnet/maui/android/device/setup).
 
     dotnet workload install maui-android
     dotnet run --project tests/KeyFinder.Checks
-    dotnet build src/KeyFinder -t:Run -f net10.0-android
+    dotnet build src/KeyFinder -c Debug -r android-arm64 -t:Run
 
-GitHub Actions builds a debug APK for sideloading, not Play Store distribution. Download the ZIP from a successful run, extract the signed APK, and install it on a test phone, for example with `adb install -r <apk>`.
+The GitHub Actions workflow is configured to build an ARM64 debug APK for sideloading, not Play Store distribution. Download the ZIP from a successful run, extract the signed APK, and install it on a test phone, for example with `adb install -r <apk>`.
 
 1. Tap **Listen** and grant microphone permission.
 2. Start with one held note: the display should show a note, not assign a key.
