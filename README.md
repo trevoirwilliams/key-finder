@@ -22,3 +22,4 @@ The app runs the analysis in memory, on the device. No accounts, uploads, model 
 ## What this prototype does and doesn't do
 
 A short-time FFT extracts note-class evidence from the mic. It downweights likely overtones and compares a rolling note profile to rotated major/minor profiles. A minimum evidence window, pitch diversity, score margin, and stability gate all have to agree before displaying a key. This is a heuristic, not a probability or a promise of accuracy. It does not identify songs, separate the singer from the band, or track individual chords. Quiet intros, sustained notes, modulations, and some relative major/minor melodies are inherently ambiguous. See [Essentia's key extraction documentation](https://essentia.upf.edu/reference/std_KeyExtractor.html) for background on the general approach; this prototype does not depend on Essentia.
+
